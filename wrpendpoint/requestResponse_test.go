@@ -10,11 +10,11 @@ import (
 	"testing"
 
 	"github.com/go-kit/log"
+	"github.com/rdkcentral/webpa-common/v2/tracing"
+	"github.com/rdkcentral/wrp-go/v3"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	"github.com/rdkcentral/webpa-common/v2/tracing"
-	"github.com/rdkcentral/wrp-go/v3"
 )
 
 func assertNote(t *testing.T, expected wrp.Message, actual Note) {

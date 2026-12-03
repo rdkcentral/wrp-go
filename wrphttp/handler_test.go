@@ -14,10 +14,10 @@ import (
 	"testing"
 
 	gokithttp "github.com/go-kit/kit/transport/http"
+	"github.com/rdkcentral/wrp-go/v3"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	"github.com/rdkcentral/wrp-go/v3"
 )
 
 var foo testContextKey = "foo"
