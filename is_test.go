@@ -6,8 +6,8 @@ package wrp_test
 import (
 	"testing"
 
+	"github.com/rdkcentral/wrp-go/v5"
 	"github.com/stretchr/testify/assert"
-	"github.com/xmidt-org/wrp-go/v5"
 )
 
 // This type is here to show that a type that implements the wrp.Union interface
