@@ -10,9 +10,9 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/xmidt-org/sallust"
-	"github.com/xmidt-org/touchstone"
-	"github.com/xmidt-org/wrp-go/v3"
+	"github.com/rdkcentral/sallust"
+	"github.com/rdkcentral/touchstone"
+	"github.com/rdkcentral/wrp-go/v3"
 )
 
 func TestSimpleMessageTypesHelperValidators(t *testing.T) {

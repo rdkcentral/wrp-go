@@ -13,8 +13,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	"github.com/xmidt-org/webpa-common/tracing"
-	"github.com/xmidt-org/wrp-go/v3"
+	"github.com/rdkcentral/webpa-common/v2/tracing"
+	"github.com/rdkcentral/wrp-go/v3"
 )
 
 func assertNote(t *testing.T, expected wrp.Message, actual Note) {

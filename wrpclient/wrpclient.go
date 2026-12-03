@@ -11,8 +11,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/xmidt-org/httpaux/erraux"
-	"github.com/xmidt-org/wrp-go/v3"
+	"github.com/rdkcentral/httpaux/erraux"
+	"github.com/rdkcentral/wrp-go/v3"
 )
 
 var (

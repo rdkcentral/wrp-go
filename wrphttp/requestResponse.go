@@ -8,7 +8,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/xmidt-org/wrp-go/v3"
+	"github.com/rdkcentral/wrp-go/v3"
 )
 
 // Entity represents a WRP message in transit. Useful for

@@ -8,8 +8,8 @@ import (
 	"strings"
 
 	"github.com/prometheus/client_golang/prometheus"
-	"github.com/xmidt-org/touchstone"
-	"github.com/xmidt-org/wrp-go/v3"
+	"github.com/rdkcentral/touchstone"
+	"github.com/rdkcentral/wrp-go/v3"
 	"go.uber.org/multierr"
 )
 

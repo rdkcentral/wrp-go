@@ -1,4 +1,4 @@
-module github.com/xmidt-org/wrp-go/v3
+module github.com/rdkcentral/wrp-go/v3
 
 go 1.21
 
@@ -10,10 +10,9 @@ require (
 	github.com/prometheus/client_golang v1.20.5
 	github.com/stretchr/testify v1.9.0
 	github.com/ugorji/go/codec v1.2.12
-	github.com/xmidt-org/httpaux v0.4.0
-	github.com/xmidt-org/sallust v0.2.2
-	github.com/xmidt-org/touchstone v0.1.7
-	github.com/xmidt-org/webpa-common v1.11.9
+	github.com/rdkcentral/httpaux v0.4.0
+	github.com/rdkcentral/sallust v0.2.2
+	github.com/rdkcentral/touchstone v0.1.7
 	go.uber.org/multierr v1.11.0
 )
 

@@ -11,8 +11,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/xmidt-org/wrp-go/v3"
-	"github.com/xmidt-org/wrp-go/v3/wrpcontext"
+	"github.com/rdkcentral/wrp-go/v3"
+	"github.com/rdkcentral/wrp-go/v3/wrpcontext"
 )
 
 func TestDefaultDecoder(t *testing.T) {

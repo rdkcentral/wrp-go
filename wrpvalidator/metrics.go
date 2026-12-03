@@ -5,7 +5,7 @@ package wrpvalidator
 
 import (
 	"github.com/prometheus/client_golang/prometheus"
-	"github.com/xmidt-org/touchstone"
+	"github.com/rdkcentral/touchstone"
 )
 
 const (

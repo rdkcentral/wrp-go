@@ -9,8 +9,8 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/xmidt-org/wrp-go/v3"
-	"github.com/xmidt-org/wrp-go/v3/wrpcontext"
+	"github.com/rdkcentral/wrp-go/v3"
+	"github.com/rdkcentral/wrp-go/v3/wrpcontext"
 )
 
 var defaultDecoder Decoder = DecodeEntity(wrp.Msgpack)
