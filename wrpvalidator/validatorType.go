@@ -30,7 +30,7 @@ var errValidatorTypeInvalid = errors.New("validator type is invalid")
 
 var (
 	validatorTypeUnmarshal = map[string]validatorType{
-		"unknown":        UnknownType,
+		"unknown":        UnknownType, //nolint:goconst // string "unknown" is intentional here
 		"always_invalid": AlwaysInvalidType,
 		"always_valid":   AlwaysValidType,
 		"utf8":           UTF8Type,

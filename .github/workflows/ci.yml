@@ -26,9 +26,11 @@ permissions:
 jobs:
   ci:
     # yamllint disable-line
-    uses: rdkcentral/shared-go/.github/workflows/ci.yml@50dfedc09d754fd63afa8a1962ac84205e8a9715 # v5.0.0
+    uses: rdkcentral/shared-go/.github/workflows/ci.yml@2e5bc484aeaab47fac6602268be77f3a553221c9 # feat/lint-pull-request-opt-in
     with:
       release-type:      library
       yaml-lint-skip:    false
       tests-min-threshold: 55
+      lint-skip:         false
+      lint-pull-request:  true
     secrets: inherit

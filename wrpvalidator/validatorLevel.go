@@ -21,7 +21,7 @@ const (
 
 var (
 	validatorLevelUnmarshal = map[string]validatorLevel{
-		"unknown": UnknownLevel,
+		"unknown": UnknownLevel, //nolint:goconst // string "unknown" is intentional here
 		"info":    InfoLevel,
 		"warning": WarningLevel,
 		"error":   ErrorLevel,

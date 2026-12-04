@@ -279,19 +279,23 @@ func SetMessageFromHeaders(h http.Header, m *wrp.Message) (err error) {
 		}
 	}()
 
+	setBasicFields(h, m)
+	setStatusFields(h, m)
+	setSpansFields(h, m)
+	setContentFields(h, m)
+	setRouteFields(h, m)
+	return
+}
+
+func setBasicFields(h http.Header, m *wrp.Message) {
 	m.Type = getMessageType(h)
-	m.Source = h.Get(SourceHeader)
-	if m.Source == "" {
-		m.Source = h.Get(sourceHeader)
-	}
-	m.Destination = h.Get(DestinationHeader)
-	if m.Destination == "" {
-		m.Destination = h.Get(destinationHeader)
-	}
-	m.TransactionUUID = h.Get(TransactionUuidHeader)
-	if m.TransactionUUID == "" {
-		m.TransactionUUID = h.Get(transactionUuidHeader)
-	}
+	m.Source = getHeaderValue(h, SourceHeader, sourceHeader)
+	m.Destination = getHeaderValue(h, DestinationHeader, destinationHeader)
+	m.TransactionUUID = getHeaderValue(h, TransactionUuidHeader, transactionUuidHeader)
+	m.ContentType = h.Get("Content-Type")
+}
+
+func setStatusFields(h http.Header, m *wrp.Message) {
 	m.Status = getIntHeader(h, StatusHeader)
 	if m.Status == nil {
 		m.Status = getIntHeader(h, statusHeader)
@@ -300,6 +304,9 @@ func SetMessageFromHeaders(h http.Header, m *wrp.Message) (err error) {
 	if m.RequestDeliveryResponse == nil {
 		m.RequestDeliveryResponse = getIntHeader(h, rDRHeader)
 	}
+}
+
+func setSpansFields(h http.Header, m *wrp.Message) {
 	// TODO Remove along with `IncludeSpans`
 	// nolint:staticcheck
 	m.IncludeSpans = getBoolHeader(h, IncludeSpansHeader)
@@ -309,105 +316,93 @@ func SetMessageFromHeaders(h http.Header, m *wrp.Message) (err error) {
 		m.IncludeSpans = getBoolHeader(h, includeSpansHeader)
 	}
 	m.Spans = getSpans(h) // nolint:staticcheck
-	m.ContentType = h.Get("Content-Type")
-	m.Accept = h.Get(AcceptHeader)
-	if m.Accept == "" {
-		m.Accept = h.Get(acceptHeader)
-	}
-	m.Path = h.Get(PathHeader)
-	if m.Path == "" {
-		m.Path = h.Get(pathHeader)
-	}
-	m.Metadata = getMetadata(h)
-	m.PartnerIDs = getPartnerIDs(h)
-	m.SessionID = h.Get(SessionIdHeader)
-	if m.SessionID == "" {
-		m.SessionID = h.Get(sessionIdHeader)
-	}
-	m.Headers = getHeaders(h)
-	m.ServiceName = h.Get(ServiceNameHeader)
-	if m.ServiceName == "" {
-		m.ServiceName = h.Get(serviceNameHeader)
-	}
-	m.URL = h.Get(URLHeader)
-	if m.URL == "" {
-		m.URL = h.Get(urlHeader)
-	}
-	return
 }
 
-// AddMessageHeaders adds the HTTP header representation of a given WRP message.
-// This function does not handle the payload, to allow further headers to be written by
-// calling code.
+func setContentFields(h http.Header, m *wrp.Message) {
+	m.Accept = getHeaderValue(h, AcceptHeader, acceptHeader)
+	m.Path = getHeaderValue(h, PathHeader, pathHeader)
+	m.Metadata = getMetadata(h)
+	m.PartnerIDs = getPartnerIDs(h)
+}
+
+func setRouteFields(h http.Header, m *wrp.Message) {
+	m.SessionID = getHeaderValue(h, SessionIdHeader, sessionIdHeader)
+	m.Headers = getHeaders(h)
+	m.ServiceName = getHeaderValue(h, ServiceNameHeader, serviceNameHeader)
+	m.URL = getHeaderValue(h, URLHeader, urlHeader)
+}
+
+func getHeaderValue(h http.Header, primary, fallback string) string {
+	if val := h.Get(primary); val != "" {
+		return val
+	}
+	return h.Get(fallback)
+}
+
 func AddMessageHeaders(h http.Header, m *wrp.Message) {
 	h.Set(MessageTypeHeader, m.Type.FriendlyName())
+	addStringHeader(h, SourceHeader, m.Source)
+	addStringHeader(h, DestinationHeader, m.Destination)
+	addStringHeader(h, TransactionUuidHeader, m.TransactionUUID)
+	addIntHeader(h, StatusHeader, m.Status)
+	addIntHeader(h, RequestDeliveryResponseHeader, m.RequestDeliveryResponse)
+	addBoolHeader(h, IncludeSpansHeader, m.IncludeSpans) //nolint:staticcheck // SA1019: IncludeSpans is deprecated but still supported
+	addSpansHeader(h, m.Spans)                           //nolint:staticcheck // SA1019: Spans is deprecated but still supported
+	addStringHeader(h, AcceptHeader, m.Accept)
+	addStringHeader(h, PathHeader, m.Path)
+	addMetadataHeaders(h, m.Metadata)
+	addPartnerIDHeaders(h, m.PartnerIDs)
+	addStringHeader(h, SessionIdHeader, m.SessionID)
+	addHeadersHeader(h, m.Headers)
+	addStringHeader(h, ServiceNameHeader, m.ServiceName)
+	addStringHeader(h, URLHeader, m.URL)
+}
 
-	if len(m.Source) > 0 {
-		h.Set(SourceHeader, m.Source)
+func addStringHeader(h http.Header, key, value string) {
+	if len(value) > 0 {
+		h.Set(key, value)
 	}
+}
 
-	if len(m.Destination) > 0 {
-		h.Set(DestinationHeader, m.Destination)
+func addIntHeader(h http.Header, key string, value *int64) {
+	if value != nil {
+		h.Set(key, strconv.FormatInt(*value, 10))
 	}
+}
 
-	if len(m.TransactionUUID) > 0 {
-		h.Set(TransactionUuidHeader, m.TransactionUUID)
-	}
-
-	if m.Status != nil {
-		h.Set(StatusHeader, strconv.FormatInt(*m.Status, 10))
-	}
-
-	if m.RequestDeliveryResponse != nil {
-		h.Set(RequestDeliveryResponseHeader, strconv.FormatInt(*m.RequestDeliveryResponse, 10))
-	}
-
-	// TODO Remove along with `IncludeSpans`
+func addBoolHeader(h http.Header, key string, value *bool) {
 	// nolint:staticcheck
-	if m.IncludeSpans != nil {
-		h.Set(IncludeSpansHeader, strconv.FormatBool(*m.IncludeSpans))
+	if value != nil {
+		h.Set(key, strconv.FormatBool(*value))
 	}
+}
 
+func addSpansHeader(h http.Header, spans [][]string) {
 	// nolint:staticcheck
-	for _, s := range m.Spans {
+	for _, s := range spans {
 		h.Add(SpanHeader, strings.Join(s, ","))
 	}
+}
 
-	if len(m.Accept) > 0 {
-		h.Set(AcceptHeader, m.Accept)
-	}
-
-	if len(m.Path) > 0 {
-		h.Set(PathHeader, m.Path)
-	}
-
-	for k, v := range m.Metadata {
-		// perform k + "=" + v more efficiently
+func addMetadataHeaders(h http.Header, metadata map[string]string) {
+	for k, v := range metadata {
 		buf := bytes.Buffer{}
 		buf.WriteString(k)
 		buf.WriteString("=")
 		buf.WriteString(v)
 		h.Add(MetadataHeader, buf.String())
 	}
+}
 
-	for _, v := range m.PartnerIDs {
+func addPartnerIDHeaders(h http.Header, partnerIDs []string) {
+	for _, v := range partnerIDs {
 		h.Add(PartnerIdHeader, v)
 	}
+}
 
-	if len(m.SessionID) > 0 {
-		h.Set(SessionIdHeader, m.SessionID)
-	}
-
-	for _, v := range m.Headers {
+func addHeadersHeader(h http.Header, headers []string) {
+	for _, v := range headers {
 		h.Add(HeadersHeader, v)
-	}
-
-	if len(m.ServiceName) > 0 {
-		h.Set(ServiceNameHeader, m.ServiceName)
-	}
-
-	if len(m.URL) > 0 {
-		h.Set(URLHeader, m.URL)
 	}
 }
 
