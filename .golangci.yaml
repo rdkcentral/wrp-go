@@ -1,6 +1,8 @@
 # SPDX-FileCopyrightText: 2022 Comcast Cable Communications Management, LLC
 # SPDX-License-Identifier: Apache-2.0
 ---
+version: 1.26
+
 linters:
   enable:
     - bodyclose
