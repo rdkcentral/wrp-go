@@ -60,7 +60,7 @@ func (v *MetaValidator) UnmarshalJSON(b []byte) error {
 	}
 
 	if err := json.Unmarshal(b, &v.meta); err != nil {
-		return fmt.Errorf("json unmarshal: %w", err)
+		return fmt.Errorf("%w: %w", ErrValidatorUnmarshalling, err)
 	}
 
 	var val func(wrp.Message) error
@@ -84,13 +84,13 @@ func (v *MetaValidator) UnmarshalJSON(b []byte) error {
 	case SpansType:
 		val = Spans
 	default:
-		return fmt.Errorf("validator `%s`: wrp validator selection: %w", v.meta.Type, errValidatorTypeInvalid)
+		return fmt.Errorf("%w: validator `%s`: wrp validator selection: %w", ErrValidatorUnmarshalling, v.meta.Type, errValidatorTypeInvalid)
 	}
 
 	v.validator = NewValidatorWithoutMetric(val)
 
 	if !v.IsValid() {
-		return fmt.Errorf("validator `%s`: invalid configuration: %w", v.meta.Type, ErrValidatorInvalidConfig)
+		return fmt.Errorf("%w: validator `%s`: invalid configuration: %w", ErrValidatorUnmarshalling, v.meta.Type, ErrValidatorInvalidConfig)
 	}
 
 	return nil
