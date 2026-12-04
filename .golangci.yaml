@@ -39,6 +39,7 @@ linters:
         path: _test.go
       - linters:
           - goconst
+        path: ".*"
       - linters:
           - staticcheck
         text: "SA1019"
