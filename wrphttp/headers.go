@@ -279,19 +279,23 @@ func SetMessageFromHeaders(h http.Header, m *wrp.Message) (err error) {
 		}
 	}()
 
+	setBasicFields(h, m)
+	setStatusFields(h, m)
+	setSpansFields(h, m)
+	setContentFields(h, m)
+	setRouteFields(h, m)
+	return
+}
+
+func setBasicFields(h http.Header, m *wrp.Message) {
 	m.Type = getMessageType(h)
-	m.Source = h.Get(SourceHeader)
-	if m.Source == "" {
-		m.Source = h.Get(sourceHeader)
-	}
-	m.Destination = h.Get(DestinationHeader)
-	if m.Destination == "" {
-		m.Destination = h.Get(destinationHeader)
-	}
-	m.TransactionUUID = h.Get(TransactionUuidHeader)
-	if m.TransactionUUID == "" {
-		m.TransactionUUID = h.Get(transactionUuidHeader)
-	}
+	m.Source = getHeaderValue(h, SourceHeader, sourceHeader)
+	m.Destination = getHeaderValue(h, DestinationHeader, destinationHeader)
+	m.TransactionUUID = getHeaderValue(h, TransactionUuidHeader, transactionUuidHeader)
+	m.ContentType = h.Get("Content-Type")
+}
+
+func setStatusFields(h http.Header, m *wrp.Message) {
 	m.Status = getIntHeader(h, StatusHeader)
 	if m.Status == nil {
 		m.Status = getIntHeader(h, statusHeader)
@@ -300,6 +304,9 @@ func SetMessageFromHeaders(h http.Header, m *wrp.Message) (err error) {
 	if m.RequestDeliveryResponse == nil {
 		m.RequestDeliveryResponse = getIntHeader(h, rDRHeader)
 	}
+}
+
+func setSpansFields(h http.Header, m *wrp.Message) {
 	// TODO Remove along with `IncludeSpans`
 	// nolint:staticcheck
 	m.IncludeSpans = getBoolHeader(h, IncludeSpansHeader)
@@ -309,31 +316,27 @@ func SetMessageFromHeaders(h http.Header, m *wrp.Message) (err error) {
 		m.IncludeSpans = getBoolHeader(h, includeSpansHeader)
 	}
 	m.Spans = getSpans(h) // nolint:staticcheck
-	m.ContentType = h.Get("Content-Type")
-	m.Accept = h.Get(AcceptHeader)
-	if m.Accept == "" {
-		m.Accept = h.Get(acceptHeader)
-	}
-	m.Path = h.Get(PathHeader)
-	if m.Path == "" {
-		m.Path = h.Get(pathHeader)
-	}
+}
+
+func setContentFields(h http.Header, m *wrp.Message) {
+	m.Accept = getHeaderValue(h, AcceptHeader, acceptHeader)
+	m.Path = getHeaderValue(h, PathHeader, pathHeader)
 	m.Metadata = getMetadata(h)
 	m.PartnerIDs = getPartnerIDs(h)
-	m.SessionID = h.Get(SessionIdHeader)
-	if m.SessionID == "" {
-		m.SessionID = h.Get(sessionIdHeader)
-	}
+}
+
+func setRouteFields(h http.Header, m *wrp.Message) {
+	m.SessionID = getHeaderValue(h, SessionIdHeader, sessionIdHeader)
 	m.Headers = getHeaders(h)
-	m.ServiceName = h.Get(ServiceNameHeader)
-	if m.ServiceName == "" {
-		m.ServiceName = h.Get(serviceNameHeader)
+	m.ServiceName = getHeaderValue(h, ServiceNameHeader, serviceNameHeader)
+	m.URL = getHeaderValue(h, URLHeader, urlHeader)
+}
+
+func getHeaderValue(h http.Header, primary, fallback string) string {
+	if val := h.Get(primary); val != "" {
+		return val
 	}
-	m.URL = h.Get(URLHeader)
-	if m.URL == "" {
-		m.URL = h.Get(urlHeader)
-	}
-	return
+	return h.Get(fallback)
 }
 
 // AddMessageHeaders adds the HTTP header representation of a given WRP message.

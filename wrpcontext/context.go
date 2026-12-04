@@ -29,7 +29,8 @@ func get[T any](ctx context.Context, src any) (dest T, ok bool) {
 	// if src is a value, and dest is a pointer to the same type as src
 	srcValue := reflect.ValueOf(src)
 	destType := reflect.TypeOf((*T)(nil)).Elem()
-	ok = (srcValue.Kind() != reflect.Ptr) && (destType.Kind() == reflect.Ptr) && srcValue.Type().ConvertibleTo(destType.Elem())
+	ptrKind := reflect.Ptr
+	ok = (srcValue.Kind() != ptrKind) && (destType.Kind() == ptrKind) && srcValue.Type().ConvertibleTo(destType.Elem())
 
 	if ok {
 		// use reflect to create a pointer to T's element type, which will allocate memory
