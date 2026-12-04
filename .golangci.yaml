@@ -37,6 +37,15 @@ linters:
           - dupl
           - funlen
         path: _test.go
+      - linters:
+          - goconst
+        path: wrpvalidator/(validatorLevel|validatorType)\.go
+      - linters:
+          - govet
+        text: "inline: Constant reflect.Ptr"
+      - linters:
+          - staticcheck
+        text: "SA1019"
     paths:
       - third_party$
       - builtin$

@@ -87,8 +87,8 @@ func testNewMessageFromHeadersSuccess(t *testing.T) {
 					Destination:             "mac:111122223333",
 					Status:                  &expectedStatus,
 					RequestDeliveryResponse: &expectedRequestDeliveryResponse,
-					IncludeSpans:            &expectedIncludeSpans,
-					Spans: [][]string{
+					IncludeSpans:            &expectedIncludeSpans,            //nolint:staticcheck // SA1019: testing deprecated field
+					Spans: [][]string{                                            //nolint:staticcheck // SA1019: testing deprecated field
 						{"foo", "bar", "moo"},
 						{"goo", "gar", "hoo"},
 					},
@@ -128,8 +128,8 @@ func testNewMessageFromHeadersSuccess(t *testing.T) {
 					Destination:             "mac:111122223333",
 					Status:                  &expectedStatus,
 					RequestDeliveryResponse: &expectedRequestDeliveryResponse,
-					IncludeSpans:            &expectedIncludeSpans,
-					Spans: [][]string{
+					IncludeSpans:            &expectedIncludeSpans,            //nolint:staticcheck // SA1019: testing deprecated field
+					Spans: [][]string{                                            //nolint:staticcheck // SA1019: testing deprecated field
 						{"foo", "bar", "moo"},
 						{"goo", "gar", "hoo"},
 					},
@@ -345,8 +345,8 @@ func TestAddMessageHeaders(t *testing.T) {
 					Destination:             "mac:112233445566",
 					Status:                  &expectedStatus,
 					RequestDeliveryResponse: &expectedRequestDeliveryResponse,
-					IncludeSpans:            &expectedIncludeSpans,
-					Spans:                   [][]string{{"foo", "bar", "graar"}},
+					IncludeSpans:            &expectedIncludeSpans,         //nolint:staticcheck // SA1019: testing deprecated field
+					Spans:                   [][]string{{"foo", "bar", "graar"}}, //nolint:staticcheck // SA1019: testing deprecated field
 					Accept:                  wrp.MimeTypeJson,
 					Path:                    "/foo/bar",
 					Metadata:                map[string]string{"/goo": "car", "/cow": "milk"},

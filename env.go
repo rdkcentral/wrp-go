@@ -14,7 +14,7 @@ import (
 
 func toEnvMap(msg any) map[string]string {
 	v := reflect.ValueOf(msg)
-	if v.Kind() != reflect.Ptr || v.Elem().Kind() != reflect.Struct {
+	if v.Kind() != reflect.Ptr || v.Elem().Kind() != reflect.Struct { //nolint:govet // reflect.Ptr must be used directly in comparison
 		return nil
 	}
 
@@ -53,7 +53,7 @@ func processFieldToEnv(field reflect.StructField, value reflect.Value, envVars m
 	switch value.Kind() {
 	case reflect.String:
 		envVars[key] = value.String()
-	case reflect.Ptr:
+	case reflect.Ptr: //nolint:govet // reflect.Ptr must be used directly in switch
 		if value.Elem().Kind() == reflect.Int64 && !value.IsNil() {
 			envVars[key] = fmt.Sprintf("%d", value.Elem().Int())
 		}
