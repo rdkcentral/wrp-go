@@ -32,4 +32,5 @@ jobs:
       yaml-lint-skip:    false
       tests-min-threshold: 55
       lint-skip:         false
+      lint-pull-request:  true
     secrets: inherit
