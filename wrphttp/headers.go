@@ -346,8 +346,8 @@ func AddMessageHeaders(h http.Header, m *wrp.Message) {
 	addStringHeader(h, TransactionUuidHeader, m.TransactionUUID)
 	addIntHeader(h, StatusHeader, m.Status)
 	addIntHeader(h, RequestDeliveryResponseHeader, m.RequestDeliveryResponse)
-	addBoolHeader(h, IncludeSpansHeader, m.IncludeSpans)                     //nolint:staticcheck // SA1019: IncludeSpans is deprecated but still supported
-	addSpansHeader(h, m.Spans)                                                //nolint:staticcheck // SA1019: Spans is deprecated but still supported
+	addBoolHeader(h, IncludeSpansHeader, m.IncludeSpans) //nolint:staticcheck // SA1019: IncludeSpans is deprecated but still supported
+	addSpansHeader(h, m.Spans)                           //nolint:staticcheck // SA1019: Spans is deprecated but still supported
 	addStringHeader(h, AcceptHeader, m.Accept)
 	addStringHeader(h, PathHeader, m.Path)
 	addMetadataHeaders(h, m.Metadata)
