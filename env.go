@@ -14,9 +14,7 @@ import (
 
 func toEnvMap(msg any) map[string]string {
 	v := reflect.ValueOf(msg)
-	ptrKind := reflect.Ptr
-	structKind := reflect.Struct
-	if v.Kind() != ptrKind || v.Elem().Kind() != structKind {
+	if v.Kind() != reflect.Ptr || v.Elem().Kind() != reflect.Struct {
 		return nil
 	}
 
@@ -127,56 +125,72 @@ func processFieldFromEnv(field reflect.StructField, value reflect.Value, envMap 
 
 	tagParts := strings.Split(tag, ",")
 	key := tagParts[0]
-	options := tagParts[1:]
-
 	if key == "" {
 		key = field.Name
 	}
+	options := tagParts[1:]
 
 	switch value.Kind() {
 	case reflect.String:
 		value.SetString(envMap[key])
 	case reflect.Ptr:
-		if value.Type().Elem().Kind() == reflect.Int64 {
-			if v, exists := envMap[key]; !exists || v == "" {
-				return nil
-			}
-			intVal, err := strconv.ParseInt(envMap[key], 10, 64)
-			if err != nil {
-				return err
-			}
-			value.Set(reflect.ValueOf(&intVal))
-		}
+		return processPtrFieldFromEnv(value, envMap[key])
 	case reflect.Slice:
 		return processSliceFieldFromEnv(value, key, options, envMap)
 	case reflect.Map:
-		if value.Type().Key().Kind() == reflect.String && value.Type().Elem().Kind() == reflect.String {
-			mapValue := make(map[string]string)
-			for k, v := range envMap {
-				if strings.HasPrefix(k, key) {
-					list := strings.SplitN(v, "=", 2)
-					for i := range list {
-						list[i] = strings.TrimSpace(list[i])
-					}
-					list = append(list, "")
-					mapValue[list[0]] = list[1]
-				}
-			}
-			if len(mapValue) > 0 {
-				value.Set(reflect.ValueOf(mapValue))
-			}
-		}
+		return processMapFieldFromEnv(value, key, envMap)
 	case reflect.Int, reflect.Int64:
-		if v, exists := envMap[key]; !exists || v == "" {
-			return nil
-		}
-		intVal, err := strconv.ParseInt(envMap[key], 10, 64)
-		if err != nil {
-			return err
-		}
-		value.SetInt(intVal)
+		return processIntFieldFromEnv(value, envMap[key])
 	}
 
+	return nil
+}
+
+func processPtrFieldFromEnv(value reflect.Value, envValue string) error {
+	if value.Type().Elem().Kind() != reflect.Int64 {
+		return nil
+	}
+	if envValue == "" {
+		return nil
+	}
+	intVal, err := strconv.ParseInt(envValue, 10, 64)
+	if err != nil {
+		return err
+	}
+	value.Set(reflect.ValueOf(&intVal))
+	return nil
+}
+
+func processMapFieldFromEnv(value reflect.Value, key string, envMap map[string]string) error {
+	if value.Type().Key().Kind() != reflect.String || value.Type().Elem().Kind() != reflect.String {
+		return nil
+	}
+	mapValue := make(map[string]string)
+	for k, v := range envMap {
+		if strings.HasPrefix(k, key) {
+			list := strings.SplitN(v, "=", 2)
+			for i := range list {
+				list[i] = strings.TrimSpace(list[i])
+			}
+			list = append(list, "")
+			mapValue[list[0]] = list[1]
+		}
+	}
+	if len(mapValue) > 0 {
+		value.Set(reflect.ValueOf(mapValue))
+	}
+	return nil
+}
+
+func processIntFieldFromEnv(value reflect.Value, envValue string) error {
+	if envValue == "" {
+		return nil
+	}
+	intVal, err := strconv.ParseInt(envValue, 10, 64)
+	if err != nil {
+		return err
+	}
+	value.SetInt(intVal)
 	return nil
 }
 

@@ -339,78 +339,70 @@ func getHeaderValue(h http.Header, primary, fallback string) string {
 	return h.Get(fallback)
 }
 
-// AddMessageHeaders adds the HTTP header representation of a given WRP message.
-// This function does not handle the payload, to allow further headers to be written by
-// calling code.
 func AddMessageHeaders(h http.Header, m *wrp.Message) {
 	h.Set(MessageTypeHeader, m.Type.FriendlyName())
+	addStringHeader(h, SourceHeader, m.Source)
+	addStringHeader(h, DestinationHeader, m.Destination)
+	addStringHeader(h, TransactionUuidHeader, m.TransactionUUID)
+	addIntHeader(h, StatusHeader, m.Status)
+	addIntHeader(h, RequestDeliveryResponseHeader, m.RequestDeliveryResponse)
+	addBoolHeader(h, IncludeSpansHeader, m.IncludeSpans)
+	addSpansHeader(h, m.Spans)
+	addStringHeader(h, AcceptHeader, m.Accept)
+	addStringHeader(h, PathHeader, m.Path)
+	addMetadataHeaders(h, m.Metadata)
+	addPartnerIDHeaders(h, m.PartnerIDs)
+	addStringHeader(h, SessionIdHeader, m.SessionID)
+	addHeadersHeader(h, m.Headers)
+	addStringHeader(h, ServiceNameHeader, m.ServiceName)
+	addStringHeader(h, URLHeader, m.URL)
+}
 
-	if len(m.Source) > 0 {
-		h.Set(SourceHeader, m.Source)
+func addStringHeader(h http.Header, key, value string) {
+	if len(value) > 0 {
+		h.Set(key, value)
 	}
+}
 
-	if len(m.Destination) > 0 {
-		h.Set(DestinationHeader, m.Destination)
+func addIntHeader(h http.Header, key string, value *int64) {
+	if value != nil {
+		h.Set(key, strconv.FormatInt(*value, 10))
 	}
+}
 
-	if len(m.TransactionUUID) > 0 {
-		h.Set(TransactionUuidHeader, m.TransactionUUID)
-	}
-
-	if m.Status != nil {
-		h.Set(StatusHeader, strconv.FormatInt(*m.Status, 10))
-	}
-
-	if m.RequestDeliveryResponse != nil {
-		h.Set(RequestDeliveryResponseHeader, strconv.FormatInt(*m.RequestDeliveryResponse, 10))
-	}
-
-	// TODO Remove along with `IncludeSpans`
+func addBoolHeader(h http.Header, key string, value *bool) {
 	// nolint:staticcheck
-	if m.IncludeSpans != nil {
-		h.Set(IncludeSpansHeader, strconv.FormatBool(*m.IncludeSpans))
+	if value != nil {
+		h.Set(key, strconv.FormatBool(*value))
 	}
+}
 
+func addSpansHeader(h http.Header, spans [][]string) {
 	// nolint:staticcheck
-	for _, s := range m.Spans {
+	for _, s := range spans {
 		h.Add(SpanHeader, strings.Join(s, ","))
 	}
+}
 
-	if len(m.Accept) > 0 {
-		h.Set(AcceptHeader, m.Accept)
-	}
-
-	if len(m.Path) > 0 {
-		h.Set(PathHeader, m.Path)
-	}
-
-	for k, v := range m.Metadata {
-		// perform k + "=" + v more efficiently
+func addMetadataHeaders(h http.Header, metadata map[string]string) {
+	for k, v := range metadata {
 		buf := bytes.Buffer{}
 		buf.WriteString(k)
 		buf.WriteString("=")
 		buf.WriteString(v)
 		h.Add(MetadataHeader, buf.String())
 	}
+}
 
-	for _, v := range m.PartnerIDs {
+func addPartnerIDHeaders(h http.Header, partnerIDs []string) {
+	for _, v := range partnerIDs {
 		h.Add(PartnerIdHeader, v)
 	}
+}
 
-	if len(m.SessionID) > 0 {
-		h.Set(SessionIdHeader, m.SessionID)
-	}
-
-	for _, v := range m.Headers {
+func addHeadersHeader(h http.Header, headers []string) {
+	for _, v := range headers {
 		h.Add(HeadersHeader, v)
-	}
-
-	if len(m.ServiceName) > 0 {
-		h.Set(ServiceNameHeader, m.ServiceName)
-	}
-
-	if len(m.URL) > 0 {
-		h.Set(URLHeader, m.URL)
 	}
 }
 
