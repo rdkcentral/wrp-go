@@ -216,7 +216,7 @@ func ExampleNewTypeValidator() {
 		DefaultNamespace: "n",
 		DefaultSubsystem: "s",
 	}
-	_, pr, err := touchstone.New(cfg)
+	_, pr, _ := touchstone.New(cfg)
 	tf := touchstone.NewFactory(cfg, sallust.Default(), pr)
 	ai, err := NewAlwaysInvalidWithMetric(tf)
 	if err != nil {
@@ -243,7 +243,7 @@ func ExampleTypeValidator_Validate() {
 		DefaultNamespace: "n",
 		DefaultSubsystem: "s",
 	}
-	_, pr, err := touchstone.New(cfg)
+	_, pr, _ := touchstone.New(cfg)
 	tf := touchstone.NewFactory(cfg, sallust.Default(), pr)
 	ai, err := NewAlwaysInvalidWithMetric(tf)
 	if err != nil {
@@ -463,7 +463,7 @@ func testAlwaysValid(t *testing.T) {
 	var (
 		expectedStatus                  int64 = 3471
 		expectedRequestDeliveryResponse int64 = 34
-		expectedIncludeSpans            bool  = true
+		expectedIncludeSpans                  = true
 	)
 	tests := []struct {
 		description string
@@ -545,7 +545,7 @@ func testAlwaysInvalid(t *testing.T) {
 	var (
 		expectedStatus                  int64 = 3471
 		expectedRequestDeliveryResponse int64 = 34
-		expectedIncludeSpans            bool  = true
+		expectedIncludeSpans                  = true
 	)
 	tests := []struct {
 		description string

@@ -25,7 +25,7 @@ func testNewMessageFromHeadersSuccess(t *testing.T) {
 
 		expectedStatus                  int64 = 928
 		expectedRequestDeliveryResponse int64 = 1
-		expectedIncludeSpans            bool  = true
+		expectedIncludeSpans                  = true
 
 		testData = []struct {
 			header   http.Header
@@ -323,7 +323,7 @@ func TestAddMessageHeaders(t *testing.T) {
 
 		expectedStatus                  int64 = 123
 		expectedRequestDeliveryResponse int64 = 2
-		expectedIncludeSpans            bool  = true
+		expectedIncludeSpans                  = true
 
 		testData = []struct {
 			message  wrp.Message

@@ -36,7 +36,7 @@ func TestSpecWithMetrics(t *testing.T) {
 	var (
 		expectedStatus                  int64 = 3471
 		expectedRequestDeliveryResponse int64 = 34
-		expectedIncludeSpans            bool  = true
+		expectedIncludeSpans                  = true
 	)
 
 	tests := []struct {
@@ -279,7 +279,7 @@ func ExampleTypeValidator_Validate_specValidators() {
 	var (
 		expectedStatus                  int64 = 3471
 		expectedRequestDeliveryResponse int64 = 34
-		expectedIncludeSpans            bool  = true
+		expectedIncludeSpans                  = true
 	)
 	foundErrFailure := msgv.Validate(wrp.Message{
 		Type: wrp.SimpleEventMessageType,
@@ -324,7 +324,7 @@ func testUTF8(t *testing.T) {
 	var (
 		expectedStatus                  int64 = 3471
 		expectedRequestDeliveryResponse int64 = 34
-		expectedIncludeSpans            bool  = true
+		expectedIncludeSpans                  = true
 	)
 
 	tests := []struct {

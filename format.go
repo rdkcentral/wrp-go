@@ -90,7 +90,7 @@ func FormatFromContentType(contentType string, fallback ...Format) (Format, erro
 			return fallback[0], nil
 		}
 
-		return Format(-1), errors.New("Missing content type")
+		return Format(-1), errors.New("missing content type")
 	}
 
 	if strings.Contains(contentType, "json") {
@@ -112,7 +112,7 @@ func (f Format) handle() codec.Handle {
 		return &jsonHandle
 	}
 
-	panic(fmt.Errorf("Invalid format constant: %d", f))
+	panic(fmt.Errorf("invalid format constant: %d", f))
 }
 
 // EncodeListener can be implemented on any type passed to an Encoder in order

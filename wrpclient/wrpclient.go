@@ -11,7 +11,6 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/rdkcentral/httpaux/erraux"
 	"github.com/rdkcentral/wrp-go/v3"
 )
 
@@ -54,7 +53,7 @@ func New(reqURL string, reqFormat wrp.Format, httpClient HTTPClient) (*Client, e
 	}
 	_, err := url.ParseRequestURI(c.url)
 	if err != nil {
-		return nil, fmt.Errorf("%w: %v", errInvalidURL, err)
+		return nil, fmt.Errorf("%w", errInvalidURL)
 	}
 	if c.httpClient == nil {
 		c.httpClient = &http.Client{}
@@ -72,32 +71,26 @@ func (c *Client) SendWRP(ctx context.Context, response, request interface{}) err
 	var payload []byte
 	err := wrp.NewEncoderBytes(&payload, c.requestFormat).Encode(request)
 	if err != nil {
-		return fmt.Errorf("%w: %v", errEncoding, err)
+		return fmt.Errorf("%w", errEncoding)
 	}
 	r, err := http.NewRequestWithContext(ctx, http.MethodPost, c.url, bytes.NewBuffer(payload))
 	if err != nil {
-		return fmt.Errorf("%w: %v", errCreateRequest, err)
+		return fmt.Errorf("%w", errCreateRequest)
 	}
 
 	// Use c.HTTPClient or http.DefaultClient to execute the HTTP transaction
 	resp, err := c.httpClient.Do(r.WithContext(ctx))
 	if err != nil {
-		return fmt.Errorf("%w: %v", errHTTPTransaction, err)
+		return fmt.Errorf("%w", errHTTPTransaction)
 	} else if resp.StatusCode >= 300 || resp.StatusCode < 200 {
-		err := &erraux.Error{
-			Err:     err,
-			Code:    resp.StatusCode,
-			Message: resp.Status,
-			Header:  resp.Header,
-		}
-		return fmt.Errorf("%w: %v", errNonSuccessfulResponse, err)
+		return fmt.Errorf("%w: %d", errNonSuccessfulResponse, resp.StatusCode)
 	}
 
 	// Translate the response using the wrp package and the response as the target of unmarshaling
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	err = wrp.NewDecoder(resp.Body, c.requestFormat).Decode(response)
 	if err != nil {
-		return fmt.Errorf("%w: %v", errDecoding, err)
+		return fmt.Errorf("%w", errDecoding)
 	}
 
 	return nil

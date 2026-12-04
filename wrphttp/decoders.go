@@ -30,12 +30,12 @@ func DecodeEntity(defaultFormat wrp.Format) Decoder {
 	return func(ctx context.Context, original *http.Request) (*Entity, error) {
 		format, err := DetermineFormat(defaultFormat, original.Header, "Content-Type")
 		if err != nil {
-			return nil, fmt.Errorf("failed to determine format of Content-Type header: %v", err)
+			return nil, fmt.Errorf("failed to determine format of Content-Type header: %w", err)
 		}
 
 		_, err = DetermineFormat(defaultFormat, original.Header, "Accept")
 		if err != nil {
-			return nil, fmt.Errorf("failed to determine format of Accept header: %v", err)
+			return nil, fmt.Errorf("failed to determine format of Accept header: %w", err)
 		}
 
 		entity := &Entity{Format: format}
@@ -44,7 +44,7 @@ func DecodeEntity(defaultFormat wrp.Format) Decoder {
 		} else {
 			contents, err := io.ReadAll(original.Body)
 			if err != nil {
-				return nil, fmt.Errorf("failed to read request body: %v", err)
+				return nil, fmt.Errorf("failed to read request body: %w", err)
 			}
 
 			entity.Bytes = contents
@@ -55,7 +55,7 @@ func DecodeEntity(defaultFormat wrp.Format) Decoder {
 		} else {
 			err = wrp.NewDecoderBytes(entity.Bytes, format).Decode(&entity.Message)
 			if err != nil {
-				return nil, fmt.Errorf("failed to decode wrp: %v", err)
+				return nil, fmt.Errorf("failed to decode wrp: %w", err)
 			}
 		}
 
@@ -105,14 +105,14 @@ func DecodeRequest(r *http.Request, _ any) (*http.Request, error) {
 
 	format, err := DetermineFormat(wrp.JSON, r.Header, "Content-Type")
 	if err != nil {
-		return nil, fmt.Errorf("failed to determine format of Content-Type header: %v", err)
+		return nil, fmt.Errorf("failed to determine format of Content-Type header: %w", err)
 	}
 
 	var decodedMessage wrp.Message
 
 	contents, err := io.ReadAll(r.Body)
 	if err != nil {
-		return nil, fmt.Errorf("failed to read request body: %v", err)
+		return nil, fmt.Errorf("failed to read request body: %w", err)
 	}
 
 	// Try to decode the message using the HTTP Request headers
@@ -121,7 +121,7 @@ func DecodeRequest(r *http.Request, _ any) (*http.Request, error) {
 		// Msgpack or JSON Format
 		err = wrp.NewDecoderBytes(contents, format).Decode(&decodedMessage)
 		if err != nil {
-			return nil, fmt.Errorf("failed to decode wrp message: %v", err)
+			return nil, fmt.Errorf("failed to decode wrp message: %w", err)
 		}
 	}
 

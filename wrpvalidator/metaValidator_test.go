@@ -60,7 +60,7 @@ func ExampleMetaValidator() {
 	var (
 		expectedStatus                  int64 = 3471
 		expectedRequestDeliveryResponse int64 = 34
-		expectedIncludeSpans            bool  = true
+		expectedIncludeSpans                  = true
 	)
 	failurMsg := wrp.Message{
 		Type: wrp.SimpleEventMessageType,

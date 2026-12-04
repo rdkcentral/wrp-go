@@ -274,7 +274,7 @@ func SetMessageFromHeaders(h http.Header, m *wrp.Message) (err error) {
 			case error:
 				err = v
 			default:
-				err = fmt.Errorf("Unable to create WRP message: %s", v)
+				err = fmt.Errorf("unable to create WRP message: %s", v)
 			}
 		}
 	}()

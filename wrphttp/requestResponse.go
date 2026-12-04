@@ -30,8 +30,8 @@ type Entity struct {
 }
 
 var (
-	ErrEmptyWRPBytes              = errors.New("Encoded WRP bytes were empty.")
-	ErrContentNegotiationMismatch = errors.New("Given format violates content negotiation")
+	ErrEmptyWRPBytes              = errors.New("encoded WRP bytes were empty")
+	ErrContentNegotiationMismatch = errors.New("given format violates content negotiation")
 )
 
 // DetermineFormat examines zero or more headers to determine which WRP format is to be used, either
@@ -155,7 +155,7 @@ func (erw *entityResponseWriter) WriteWRP(e *Entity) (int, error) {
 	}
 
 	erw.ResponseWriter.Header().Set("Content-Type", erw.f.ContentType())
-	return erw.ResponseWriter.Write(output)
+	return erw.Write(output)
 }
 
 func (erw *entityResponseWriter) WriteWRPBytes(f wrp.Format, encodedWRP []byte) (int, error) {
@@ -166,7 +166,7 @@ func (erw *entityResponseWriter) WriteWRPBytes(f wrp.Format, encodedWRP []byte) 
 		return 0, ErrContentNegotiationMismatch
 	}
 	erw.ResponseWriter.Header().Set("Content-Type", f.ContentType())
-	return erw.ResponseWriter.Write(encodedWRP)
+	return erw.Write(encodedWRP)
 }
 
 func (erw *entityResponseWriter) WRPFormat() wrp.Format {

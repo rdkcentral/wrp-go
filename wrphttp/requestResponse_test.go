@@ -190,7 +190,7 @@ func testWriteWRPFail(t *testing.T) {
 	wrpResponse, err := erw(httpResponse, wrpRequest)
 	require.Nil(err)
 	assert.Panics(func() {
-		wrpResponse.WriteWRP(nil)
+		_, _ = wrpResponse.WriteWRP(nil)
 	})
 }
 

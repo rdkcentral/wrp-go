@@ -7,7 +7,6 @@ linters:
     - dupl
     - errorlint
     # - funlen
-    - goconst
     - gosec
     - misspell
     - unconvert

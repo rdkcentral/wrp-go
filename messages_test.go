@@ -142,7 +142,7 @@ func TestMessage(t *testing.T) {
 	var (
 		expectedStatus                  int64 = 3471
 		expectedRequestDeliveryResponse int64 = 34
-		expectedIncludeSpans            bool  = true
+		expectedIncludeSpans                  = true
 
 		messages = []Message{
 			{},
@@ -298,7 +298,7 @@ func TestSimpleRequestResponse(t *testing.T) {
 	var (
 		expectedStatus                  int64 = 121
 		expectedRequestDeliveryResponse int64 = 17
-		expectedIncludeSpans            bool  = true
+		expectedIncludeSpans                  = true
 
 		messages = []SimpleRequestResponse{
 			{},
@@ -624,7 +624,7 @@ func TestCRUD(t *testing.T) {
 	var (
 		expectedStatus                  int64 = -273
 		expectedRequestDeliveryResponse int64 = 7223
-		expectedIncludeSpans            bool  = true
+		expectedIncludeSpans                  = true
 
 		messages = []CRUD{
 			{},

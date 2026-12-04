@@ -159,7 +159,7 @@ func Spans(m wrp.Message) error {
 			// Must be an integer
 			case "start time", "duration", "status":
 				if _, atoiErr := strconv.Atoi(s[i]); atoiErr != nil {
-					err = multierr.Append(err, fmt.Errorf("%w %v: invalid %v component '%v': %v", ErrorInvalidSpanFormat, s, j, s[i], atoiErr))
+					err = multierr.Append(err, fmt.Errorf("%w %v: invalid %v component '%v': %w", ErrorInvalidSpanFormat, s, j, s[i], atoiErr))
 				}
 			}
 		}

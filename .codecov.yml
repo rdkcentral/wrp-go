@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 ---
 coverage:
-  range: 50..80
+  range: 55..80
   round: down
   precision: 2
 
