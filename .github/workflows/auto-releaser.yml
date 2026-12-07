@@ -18,4 +18,6 @@ jobs:
     uses: rdkcentral/shared-go/.github/workflows/auto-releaser.yml@50dfedc09d754fd63afa8a1962ac84205e8a9715 # v5.0.0
     with:
       release-workflow: ci.yml
+      # main releases only the v5 line; other majors use release/* branches
+      tag-filter: '^v5\.'
     secrets: inherit
