@@ -8,10 +8,9 @@ require (
 	github.com/go-kit/log v0.2.1
 	github.com/google/uuid v1.6.0
 	github.com/prometheus/client_golang v1.25.0
-	github.com/rdkcentral/httpaux v0.4.9
 	github.com/rdkcentral/sallust v0.2.12
 	github.com/rdkcentral/touchstone v0.1.11
-	github.com/rdkcentral/webpa-common/v2 v2.10.23
+	github.com/rdkcentral/webpa-common/v2 v2.10.27
 	github.com/stretchr/testify v1.12.1
 	github.com/ugorji/go/codec v1.2.14
 	go.uber.org/multierr v1.11.0
